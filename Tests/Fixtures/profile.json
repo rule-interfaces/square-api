@@ -1,0 +1,1897 @@
+{
+  "namespace": "Square",
+  "root": "/v2",
+  "outside": [
+    "/oauth2",
+    "/v1"
+  ],
+  "corrections": {
+    "servers": [
+      {
+        "url": "https://connect.squareup.com",
+        "x-name": "origin"
+      },
+      {
+        "url": "https://connect.squareupsandbox.com",
+        "x-name": "sandbox"
+      }
+    ],
+    "paths": {
+      "/v1/{location_id}/orders": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/bank-accounts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/bookings": {
+        "get": {
+          "parameters": [
+            {
+              "name": "limit",
+              "description": "The maximum number of results per page to return in a paged response.",
+              "schema": {
+                "type": "integer"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "cursor",
+              "description": "The pagination cursor from the preceding response to return the next page of the results. Do not set this when retrieving the first page of the results.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "customer_id",
+              "description": "The [customer](entity:Customer) for whom to retrieve bookings. If this is not set, bookings for all customers are retrieved.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "team_member_id",
+              "description": "The team member for whom to retrieve bookings. If this is not set, bookings of all members are retrieved.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "location_id",
+              "description": "The location for which to retrieve bookings. If this is not set, all locations' bookings are retrieved.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "start_at_min",
+              "description": "The RFC 3339 timestamp specifying the earliest of the start time. If this is not set, the current time is used.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "start_at_max",
+              "description": "The RFC 3339 timestamp specifying the latest of the start time. If this is not set, the time of 31 days after `start_at_min` is used.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            }
+          ],
+          "x-lists": true
+        }
+      },
+      "/v2/bookings/custom-attribute-definitions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/bookings/location-booking-profiles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/bookings/team-member-booking-profiles": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/bookings/{booking_id}/custom-attributes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/cards": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/cash-drawers/shifts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/cash-drawers/shifts/{shift_id}/events": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/catalog/list": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/channels": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/customers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/customers/custom-attribute-definitions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/customers/groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/customers/segments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/customers/{customer_id}/custom-attributes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/devices": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/devices/codes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/disputes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/disputes/{dispute_id}/evidence": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/employees": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/events/types": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/gift-cards": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/gift-cards/activities": {
+        "get": {
+          "parameters": [
+            {
+              "name": "gift_card_id",
+              "description": "If a gift card ID is provided, the endpoint returns activities related \nto the specified gift card. Otherwise, the endpoint returns all gift card activities for \nthe seller.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "type",
+              "description": "If a [type](entity:GiftCardActivityType) is provided, the endpoint returns gift card activities of the specified type. \nOtherwise, the endpoint returns all types of gift card activities.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "location_id",
+              "description": "If a location ID is provided, the endpoint returns gift card activities for the specified location. \nOtherwise, the endpoint returns gift card activities for all locations.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "begin_time",
+              "description": "The timestamp for the beginning of the reporting period, in RFC 3339 format.\nThis start time is inclusive. The default value is the current time minus one year.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "end_time",
+              "description": "The timestamp for the end of the reporting period, in RFC 3339 format.\nThis end time is inclusive. The default value is the current time.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "description": "If a limit is provided, the endpoint returns the specified number \nof results (or fewer) per page. The maximum value is 100. The default value is 50.\nFor more information, see [Pagination](https://developer.squareup.com/docs/working-with-apis/pagination).",
+              "schema": {
+                "type": "integer"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "cursor",
+              "description": "A pagination cursor returned by a previous call to this endpoint.\nProvide this cursor to retrieve the next set of results for the original query.\nIf a cursor is not provided, the endpoint returns the first page of the results.\nFor more information, see [Pagination](https://developer.squareup.com/docs/working-with-apis/pagination).",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "sort_order",
+              "description": "The order in which the endpoint returns the activities, based on `created_at`.\n- `ASC` - Oldest to newest.\n- `DESC` - Newest to oldest (default).",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            }
+          ],
+          "x-lists": true
+        }
+      },
+      "/v2/inventory/adjustment-reasons": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/invoices": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/labor/break-types": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/labor/employee-wages": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/labor/team-member-wages": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/labor/workweek-configs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/locations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/locations/custom-attribute-definitions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/locations/{location_id}/custom-attributes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/locations/{location_id}/transactions": {
+        "get": {
+          "parameters": [
+            {
+              "name": "location_id",
+              "description": "The ID of the location to list transactions for.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "path",
+              "required": true
+            },
+            {
+              "name": "begin_time",
+              "description": "The beginning of the requested reporting period, in RFC 3339 format.\n\nSee [Date ranges](https://developer.squareup.com/docs/build-basics/working-with-dates) for details on date inclusivity/exclusivity.\n\nDefault value: The current time minus one year.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "end_time",
+              "description": "The end of the requested reporting period, in RFC 3339 format.\n\nSee [Date ranges](https://developer.squareup.com/docs/build-basics/working-with-dates) for details on date inclusivity/exclusivity.\n\nDefault value: The current time.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "sort_order",
+              "description": "The order in which results are listed in the response (`ASC` for\noldest first, `DESC` for newest first).\n\nDefault value: `DESC`",
+              "schema": {
+                "$ref": "#/components/schemas/SortOrder"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "cursor",
+              "description": "A pagination cursor returned by a previous call to this endpoint.\nProvide this to retrieve the next set of results for your original query.\n\nSee [Paginating results](https://developer.squareup.com/docs/working-with-apis/pagination) for more information.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            }
+          ],
+          "x-lists": true
+        }
+      },
+      "/v2/loyalty/programs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/loyalty/programs/{program_id}/promotions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/merchants": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/merchants/custom-attribute-definitions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/merchants/{merchant_id}/custom-attributes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/online-checkout/payment-links": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/orders/custom-attribute-definitions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/orders/{order_id}/custom-attributes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/payments": {
+        "get": {
+          "parameters": [
+            {
+              "name": "begin_time",
+              "description": "Indicates the start of the time range to retrieve payments for, in RFC 3339 format.\nThe range is determined using the `created_at` field for each Payment.\nInclusive. Default: The current time minus one year.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "end_time",
+              "description": "Indicates the end of the time range to retrieve payments for, in RFC 3339 format.  The\nrange is determined using the `created_at` field for each Payment.\n\nDefault: The current time.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "sort_order",
+              "description": "The order in which results are listed by `ListPaymentsRequest.sort_field`:\n- `ASC` - Oldest to newest.\n- `DESC` - Newest to oldest (default).",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "cursor",
+              "description": "A pagination cursor returned by a previous call to this endpoint.\nProvide this cursor to retrieve the next set of results for the original query.\n\nFor more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-patterns/pagination).",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "location_id",
+              "description": "Limit results to the location supplied. By default, results are returned\nfor the default (main) location associated with the seller.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "total",
+              "description": "The exact amount in the `total_money` for a payment.",
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "last_4",
+              "description": "The last four digits of a payment card.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "card_brand",
+              "description": "The brand of the payment card (for example, VISA).",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "description": "The maximum number of results to be returned in a single page.\nIt is possible to receive fewer results than the specified limit on a given page.\n\nThe default value of 100 is also the maximum allowed value. If the provided value is \ngreater than 100, it is ignored and the default value is used instead.\n\nDefault: `100`",
+              "schema": {
+                "type": "integer"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "is_offline_payment",
+              "description": "Whether the payment was taken offline or not.",
+              "schema": {
+                "type": "boolean",
+                "default": false
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "offline_begin_time",
+              "description": "Indicates the start of the time range for which to retrieve offline payments, in RFC 3339\nformat for timestamps. The range is determined using the\n`offline_payment_details.client_created_at` field for each Payment. If set, payments without a\nvalue set in `offline_payment_details.client_created_at` will not be returned.\n\nDefault: The current time.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "offline_end_time",
+              "description": "Indicates the end of the time range for which to retrieve offline payments, in RFC 3339\nformat for timestamps. The range is determined using the\n`offline_payment_details.client_created_at` field for each Payment. If set, payments without a\nvalue set in `offline_payment_details.client_created_at` will not be returned.\n\nDefault: The current time.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "updated_at_begin_time",
+              "description": "Indicates the start of the time range to retrieve payments for, in RFC 3339 format.  The\nrange is determined using the `updated_at` field for each Payment.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "updated_at_end_time",
+              "description": "Indicates the end of the time range to retrieve payments for, in RFC 3339 format.  The\nrange is determined using the `updated_at` field for each Payment.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "sort_field",
+              "description": "The field used to sort results by. The default is `CREATED_AT`.",
+              "schema": {
+                "$ref": "#/components/schemas/ListPaymentsRequestSortField"
+              },
+              "in": "query",
+              "required": false
+            }
+          ],
+          "x-lists": true
+        }
+      },
+      "/v2/payouts": {
+        "get": {
+          "parameters": [
+            {
+              "name": "location_id",
+              "description": "The ID of the location for which to list the payouts.\nBy default, payouts are returned for the default (main) location associated with the seller.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "status",
+              "description": "If provided, only payouts with the given status are returned.",
+              "schema": {
+                "$ref": "#/components/schemas/PayoutStatus"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "begin_time",
+              "description": "The timestamp for the beginning of the payout creation time, in RFC 3339 format.\nInclusive. Default: The current time minus one year.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "end_time",
+              "description": "The timestamp for the end of the payout creation time, in RFC 3339 format.\nDefault: The current time.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "sort_order",
+              "description": "The order in which payouts are listed.",
+              "schema": {
+                "$ref": "#/components/schemas/SortOrder"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "cursor",
+              "description": "A pagination cursor returned by a previous call to this endpoint.\nProvide this cursor to retrieve the next set of results for the original query.\nFor more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-patterns/pagination).\nIf request parameters change between requests, subsequent results may contain duplicates or missing records.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "description": "The maximum number of results to be returned in a single page.\nIt is possible to receive fewer results than the specified limit on a given page.\nThe default value of 100 is also the maximum allowed value. If the provided value is\ngreater than 100, it is ignored and the default value is used instead.\nDefault: `100`",
+              "schema": {
+                "type": "integer"
+              },
+              "in": "query",
+              "required": false
+            }
+          ],
+          "x-lists": true
+        }
+      },
+      "/v2/payouts/{payout_id}/payout-entries": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/refunds": {
+        "get": {
+          "parameters": [
+            {
+              "name": "begin_time",
+              "description": "Indicates the start of the time range to retrieve each `PaymentRefund` for, in RFC 3339 \nformat.  The range is determined using the `created_at` field for each `PaymentRefund`. \n\nDefault: The current time minus one year.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "end_time",
+              "description": "Indicates the end of the time range to retrieve each `PaymentRefund` for, in RFC 3339 \nformat.  The range is determined using the `created_at` field for each `PaymentRefund`.\n\nDefault: The current time.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "sort_order",
+              "description": "The order in which results are listed by `PaymentRefund.created_at`:\n- `ASC` - Oldest to newest.\n- `DESC` - Newest to oldest (default).",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "cursor",
+              "description": "A pagination cursor returned by a previous call to this endpoint.\nProvide this cursor to retrieve the next set of results for the original query.\n\nFor more information, see [Pagination](https://developer.squareup.com/docs/build-basics/common-api-patterns/pagination).",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "location_id",
+              "description": "Limit results to the location supplied. By default, results are returned\nfor all locations associated with the seller.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "status",
+              "description": "If provided, only refunds with the given status are returned.\nFor a list of refund status values, see [PaymentRefund](entity:PaymentRefund).\n\nDefault: If omitted, refunds are returned regardless of their status.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "source_type",
+              "description": "If provided, only returns refunds whose payments have the indicated source type.\nCurrent values include `CARD`, `BANK_ACCOUNT`, `WALLET`, `CASH`, and `EXTERNAL`.\nFor information about these payment source types, see\n[Take Payments](https://developer.squareup.com/docs/payments-api/take-payments).\n\nDefault: If omitted, refunds are returned regardless of the source type.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "description": "The maximum number of results to be returned in a single page.\n\nIt is possible to receive fewer results than the specified limit on a given page.\n\nIf the supplied value is greater than 100, no more than 100 results are returned.\n\nDefault: 100",
+              "schema": {
+                "type": "integer"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "updated_at_begin_time",
+              "description": "Indicates the start of the time range to retrieve each `PaymentRefund` for, in RFC 3339\nformat.  The range is determined using the `updated_at` field for each `PaymentRefund`.\n\nDefault: If omitted, the time range starts at `begin_time`.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "updated_at_end_time",
+              "description": "Indicates the end of the time range to retrieve each `PaymentRefund` for, in RFC 3339\nformat.  The range is determined using the `updated_at` field for each `PaymentRefund`.\n\nDefault: The current time.",
+              "schema": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "in": "query",
+              "required": false
+            },
+            {
+              "name": "sort_field",
+              "description": "The field used to sort results by. The default is `CREATED_AT`.",
+              "schema": {
+                "$ref": "#/components/schemas/ListPaymentRefundsRequestSortField"
+              },
+              "in": "query",
+              "required": false
+            }
+          ],
+          "x-lists": true
+        }
+      },
+      "/v2/sites": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/subscriptions/{subscription_id}/events": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/team-members/jobs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/webhooks/event-types": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/webhooks/subscriptions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/oauth2/revoke": {
+        "post": {
+          "security": []
+        }
+      },
+      "/v2/gift-cards/{id}": null,
+      "/v2/gift-cards/{gift_card_id}": {
+        "get": {
+          "tags": [
+            "GiftCards"
+          ],
+          "summary": "RetrieveGiftCard",
+          "operationId": "RetrieveGiftCard",
+          "description": "Retrieves a gift card using the gift card ID.",
+          "x-release-status": "PUBLIC",
+          "security": [
+            {
+              "oauth2": [
+                "GIFTCARDS_READ"
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "name": "gift_card_id",
+              "description": "The ID of the gift card to retrieve.",
+              "schema": {
+                "type": "string"
+              },
+              "in": "path",
+              "required": true
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RetrieveGiftCardResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "ObtainTokenRequest": {
+          "properties": {
+            "client_secret": {
+              "x-sensitive": true
+            },
+            "refresh_token": {
+              "x-sensitive": true
+            },
+            "code": {
+              "x-sensitive": true
+            },
+            "code_verifier": {
+              "x-sensitive": true
+            },
+            "migration_token": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "ObtainTokenResponse": {
+          "properties": {
+            "access_token": {
+              "x-sensitive": true
+            },
+            "refresh_token": {
+              "x-sensitive": true
+            },
+            "id_token": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "RevokeTokenRequest": {
+          "properties": {
+            "access_token": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "WebhookSubscription": {
+          "properties": {
+            "signature_key": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "UpdateWebhookSubscriptionSignatureKeyResponse": {
+          "properties": {
+            "signature_key": {
+              "x-sensitive": true
+            }
+          }
+        },
+        "AppFeeAllocation": {},
+        "CurrencyExchange": {},
+        "VendorContact": {
+          "required": null
+        }
+      }
+    }
+  },
+  "operations": {
+    "PUT /v1/{location_id}/orders/{order_id}": "update",
+    "PUT /v2/bookings/custom-attribute-definitions/{key}": "update",
+    "PUT /v2/bookings/{booking_id}": "update",
+    "PUT /v2/bookings/{booking_id}/custom-attributes/{key}": "upsert",
+    "POST /v2/catalog/object": "upsert",
+    "PUT /v2/customers/custom-attribute-definitions/{key}": "update",
+    "PUT /v2/customers/groups/{group_id}": "update",
+    "PUT /v2/customers/{customer_id}": "update",
+    "POST /v2/customers/{customer_id}/custom-attributes/{key}": "upsert",
+    "PUT /v2/inventory/adjustment-reasons/update": "callAsFunction",
+    "PUT /v2/inventory/adjustments/update": "callAsFunction",
+    "PUT /v2/invoices/{invoice_id}": "update",
+    "PUT /v2/labor/break-types/{id}": "update",
+    "PUT /v2/labor/scheduled-shifts/{id}": "update",
+    "PUT /v2/labor/shifts/{id}": "update",
+    "PUT /v2/labor/timecards/{id}": "update",
+    "PUT /v2/labor/workweek-configs/{id}": "update",
+    "PUT /v2/locations/custom-attribute-definitions/{key}": "update",
+    "PUT /v2/locations/{location_id}": "update",
+    "POST /v2/locations/{location_id}/custom-attributes/{key}": "upsert",
+    "PUT /v2/merchants/custom-attribute-definitions/{key}": "update",
+    "POST /v2/merchants/{merchant_id}/custom-attributes/{key}": "upsert",
+    "PUT /v2/online-checkout/location-settings/{location_id}": "update",
+    "PUT /v2/online-checkout/merchant-settings": "update",
+    "PUT /v2/online-checkout/payment-links/{id}": "update",
+    "PUT /v2/orders/custom-attribute-definitions/{key}": "update",
+    "PUT /v2/orders/{order_id}": "update",
+    "POST /v2/orders/{order_id}/custom-attributes/{custom_attribute_key}": "upsert",
+    "PUT /v2/payments/{payment_id}": "update",
+    "POST /v2/sites/{site_id}/snippet": "upsert",
+    "PUT /v2/subscriptions/{subscription_id}": "update",
+    "PUT /v2/team-members/jobs/{job_id}": "update",
+    "PUT /v2/team-members/{team_member_id}": "update",
+    "PUT /v2/transfer-orders/{transfer_order_id}": "update",
+    "PUT /v2/vendors/bulk-update": "update",
+    "PUT /v2/vendors/{vendor_id}": "update",
+    "PUT /v2/webhooks/subscriptions/{subscription_id}": "update",
+    "PUT /v2/customers/{customer_id}/groups/{group_id}": "add",
+    "POST /v2/inventory/adjustment-reasons/create": "callAsFunction",
+    "POST /v2/inventory/adjustment-reasons/delete": "callAsFunction",
+    "POST /v2/inventory/adjustment-reasons/restore": "callAsFunction",
+    "POST /v2/inventory/adjustment-reasons/retrieve": "callAsFunction",
+    "POST /v2/vendors/create": "callAsFunction",
+    "PUT /v2/events/enable": "callAsFunction",
+    "PUT /v2/events/disable": "callAsFunction",
+    "GET /v2/catalog/list": "callAsFunction"
+  },
+  "steps": {
+    "/v1/{location_id}": "v1Location",
+    "/v1/{location_id}/orders/{order_id}": "order",
+    "/v2/bank-accounts/{bank_account_id}": "bankAccount",
+    "/v2/bookings/custom-attribute-definitions/{key}": "customAttributeDefinition",
+    "/v2/bookings/location-booking-profiles/{location_id}": "locationBookingProfile",
+    "/v2/bookings/team-member-booking-profiles/{team_member_id}": "teamMemberBookingProfile",
+    "/v2/bookings/{booking_id}": "booking",
+    "/v2/bookings/{booking_id}/custom-attributes/{key}": "customAttribute",
+    "/v2/cards/{card_id}": "card",
+    "/v2/cash-drawers/shifts/{shift_id}": "shift",
+    "/v2/catalog/images/{image_id}": "image",
+    "/v2/catalog/object/{object_id}": "object",
+    "/v2/channels/{channel_id}": "channel",
+    "/v2/customers/custom-attribute-definitions/{key}": "customAttributeDefinition",
+    "/v2/customers/groups/{group_id}": "group",
+    "/v2/customers/segments/{segment_id}": "segment",
+    "/v2/customers/{customer_id}": "customer",
+    "/v2/customers/{customer_id}/cards/{card_id}": "card",
+    "/v2/customers/{customer_id}/custom-attributes/{key}": "customAttribute",
+    "/v2/customers/{customer_id}/groups/{group_id}": "group",
+    "/v2/devices/codes/{id}": "code",
+    "/v2/devices/{device_id}": "device",
+    "/v2/disputes/{dispute_id}": "dispute",
+    "/v2/disputes/{dispute_id}/evidence/{evidence_id}": "evidence",
+    "/v2/employees/{id}": "employee",
+    "/v2/gift-cards/{gift_card_id}": "giftCard",
+    "/v2/inventory/{catalog_object_id}": "catalogObject",
+    "/v2/invoices/{invoice_id}": "invoice",
+    "/v2/invoices/{invoice_id}/attachments/{attachment_id}": "attachment",
+    "/v2/labor/break-types/{id}": "breakType",
+    "/v2/labor/employee-wages/{id}": "employeeWage",
+    "/v2/labor/scheduled-shifts/{id}": "scheduledShift",
+    "/v2/labor/shifts/{id}": "shift",
+    "/v2/labor/team-member-wages/{id}": "teamMemberWage",
+    "/v2/labor/timecards/{id}": "timecard",
+    "/v2/labor/workweek-configs/{id}": "workweekConfig",
+    "/v2/locations/custom-attribute-definitions/{key}": "customAttributeDefinition",
+    "/v2/locations/{location_id}": "location",
+    "/v2/locations/{location_id}/custom-attributes/{key}": "customAttribute",
+    "/v2/locations/{location_id}/transactions/{transaction_id}": "transaction",
+    "/v2/loyalty/accounts/{account_id}": "account",
+    "/v2/loyalty/programs/{program_id}": "program",
+    "/v2/loyalty/programs/{program_id}/promotions/{promotion_id}": "promotion",
+    "/v2/loyalty/rewards/{reward_id}": "reward",
+    "/v2/merchants/custom-attribute-definitions/{key}": "customAttributeDefinition",
+    "/v2/merchants/{merchant_id}": "merchant",
+    "/v2/merchants/{merchant_id}/custom-attributes/{key}": "customAttribute",
+    "/v2/online-checkout/location-settings/{location_id}": "locationSetting",
+    "/v2/online-checkout/payment-links/{id}": "paymentLink",
+    "/v2/orders/custom-attribute-definitions/{key}": "customAttributeDefinition",
+    "/v2/orders/{order_id}": "order",
+    "/v2/orders/{order_id}/custom-attributes/{custom_attribute_key}": "customAttribute",
+    "/v2/payments/{payment_id}": "payment",
+    "/v2/payouts/{payout_id}": "payout",
+    "/v2/refunds/{refund_id}": "refund",
+    "/v2/sites/{site_id}": "site",
+    "/v2/subscriptions/{subscription_id}": "subscription",
+    "/v2/subscriptions/{subscription_id}/actions/{action_id}": "action",
+    "/v2/team-members/jobs/{job_id}": "job",
+    "/v2/team-members/{team_member_id}": "teamMember",
+    "/v2/terminals/actions/{action_id}": "action",
+    "/v2/terminals/checkouts/{checkout_id}": "checkout",
+    "/v2/terminals/refunds/{terminal_refund_id}": "refund",
+    "/v2/transfer-orders/{transfer_order_id}": "transferOrder",
+    "/v2/vendors/{vendor_id}": "vendor",
+    "/v2/webhooks/subscriptions/{subscription_id}": "subscription"
+  },
+  "formats": {
+    "Availability": {
+      "start_at": "date-time"
+    },
+    "BankAccountCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "BankAccountDisabledEvent": {
+      "created_at": "date-time"
+    },
+    "BankAccountVerifiedEvent": {
+      "created_at": "date-time"
+    },
+    "BatchDeleteCatalogObjectsResponse": {
+      "deleted_at": "date-time"
+    },
+    "BatchUpsertCatalogObjectsResponse": {
+      "updated_at": "date-time"
+    },
+    "Booking": {
+      "created_at": "date-time",
+      "updated_at": "date-time",
+      "start_at": "date-time"
+    },
+    "BookingCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeDefinitionOwnedCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeDefinitionOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeDefinitionOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeDefinitionVisibleCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeDefinitionVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeDefinitionVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingCustomAttributeVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "BookingUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "Break": {
+      "start_at": "date-time",
+      "end_at": "date-time"
+    },
+    "BreakType": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "BusinessBookingProfile": {
+      "created_at": "date-time"
+    },
+    "BusinessHoursPeriod": {
+      "start_local_time": "date-time",
+      "end_local_time": "date-time"
+    },
+    "Card": {
+      "created_at": "date-time",
+      "disabled_at": "date-time",
+      "issuer_alert_at": "date-time"
+    },
+    "CardAutomaticallyUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "CardCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "CardDisabledEvent": {
+      "created_at": "date-time"
+    },
+    "CardForgottenEvent": {
+      "created_at": "date-time"
+    },
+    "CardPaymentTimeline": {
+      "authorized_at": "date-time",
+      "captured_at": "date-time",
+      "voided_at": "date-time"
+    },
+    "CardUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "CashDrawerShift": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "CashDrawerShiftEvent": {
+      "created_at": "date-time"
+    },
+    "CashDrawerShiftSummary": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "CatalogAvailabilityPeriod": {
+      "start_local_time": "date-time",
+      "end_local_time": "date-time"
+    },
+    "CatalogObject": {
+      "updated_at": "date-time"
+    },
+    "CatalogPricingRule": {
+      "valid_from_local_time": "date-time",
+      "valid_until_local_time": "date-time"
+    },
+    "CatalogVersionUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "CatalogVersionUpdatedEventCatalogVersion": {
+      "updated_at": "date-time"
+    },
+    "ChangeBillingAnchorDateRequest": {
+      "effective_date": "date"
+    },
+    "Channel": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "Checkout": {
+      "created_at": "date-time"
+    },
+    "CheckoutLocationSettings": {
+      "updated_at": "date-time"
+    },
+    "CheckoutMerchantSettings": {
+      "updated_at": "date-time"
+    },
+    "CreateSubscriptionRequest": {
+      "start_date": "date",
+      "canceled_date": "date"
+    },
+    "CreateTransferOrderData": {
+      "expected_at": "date-time"
+    },
+    "CustomAttribute": {
+      "updated_at": "date-time",
+      "created_at": "date-time"
+    },
+    "CustomAttributeDefinition": {
+      "updated_at": "date-time",
+      "created_at": "date-time"
+    },
+    "Customer": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "CustomerCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionCreatedPublicEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionDeletedPublicEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionOwnedCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionUpdatedPublicEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionVisibleCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDefinitionVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeDeletedPublicEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeUpdatedPublicEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerCustomAttributeVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "CustomerGroup": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "CustomerSegment": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "CustomerUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "DateRange": {
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "DeleteCatalogObjectResponse": {
+      "deleted_at": "date-time"
+    },
+    "DeviceAttributes": {
+      "updated_at": "date-time"
+    },
+    "DeviceCode": {
+      "created_at": "date-time",
+      "status_changed_at": "date-time",
+      "paired_at": "date-time"
+    },
+    "DeviceCodePairedEvent": {
+      "created_at": "date-time"
+    },
+    "DeviceCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "Dispute": {
+      "due_at": "date-time",
+      "created_at": "date-time",
+      "updated_at": "date-time",
+      "reported_at": "date-time"
+    },
+    "DisputeCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "DisputeEvidence": {
+      "uploaded_at": "date-time"
+    },
+    "DisputeEvidenceAddedEvent": {
+      "created_at": "date-time"
+    },
+    "DisputeEvidenceCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "DisputeEvidenceDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "DisputeEvidenceRemovedEvent": {
+      "created_at": "date-time"
+    },
+    "DisputeStateChangedEvent": {
+      "created_at": "date-time"
+    },
+    "DisputeStateUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "Employee": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "Event": {
+      "created_at": "date-time"
+    },
+    "FulfillmentDeliveryDetails": {
+      "placed_at": "date-time",
+      "deliver_at": "date-time",
+      "completed_at": "date-time",
+      "in_progress_at": "date-time",
+      "rejected_at": "date-time",
+      "ready_at": "date-time",
+      "delivered_at": "date-time",
+      "canceled_at": "date-time",
+      "courier_pickup_at": "date-time"
+    },
+    "FulfillmentInStoreDetails": {
+      "placed_at": "date-time",
+      "completed_at": "date-time",
+      "in_progress_at": "date-time",
+      "prepared_at": "date-time",
+      "canceled_at": "date-time"
+    },
+    "FulfillmentPickupDetails": {
+      "expires_at": "date-time",
+      "pickup_at": "date-time",
+      "placed_at": "date-time",
+      "accepted_at": "date-time",
+      "rejected_at": "date-time",
+      "ready_at": "date-time",
+      "expired_at": "date-time",
+      "picked_up_at": "date-time",
+      "canceled_at": "date-time"
+    },
+    "FulfillmentPickupDetailsCurbsidePickupDetails": {
+      "buyer_arrived_at": "date-time"
+    },
+    "FulfillmentShipmentDetails": {
+      "placed_at": "date-time",
+      "in_progress_at": "date-time",
+      "packaged_at": "date-time",
+      "expected_shipped_at": "date-time",
+      "shipped_at": "date-time",
+      "canceled_at": "date-time",
+      "failed_at": "date-time"
+    },
+    "GiftCard": {
+      "created_at": "date-time"
+    },
+    "GiftCardActivity": {
+      "created_at": "date-time"
+    },
+    "GiftCardActivityCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "GiftCardActivityUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "GiftCardCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "GiftCardCustomerLinkedEvent": {
+      "created_at": "date-time"
+    },
+    "GiftCardCustomerUnlinkedEvent": {
+      "created_at": "date-time"
+    },
+    "GiftCardUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "InventoryAdjustment": {
+      "occurred_at": "date-time",
+      "created_at": "date-time"
+    },
+    "InventoryAdjustmentReason": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "InventoryCount": {
+      "calculated_at": "date-time"
+    },
+    "InventoryCountUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "InventoryPhysicalCount": {
+      "occurred_at": "date-time",
+      "created_at": "date-time"
+    },
+    "Invoice": {
+      "scheduled_at": "date-time",
+      "created_at": "date-time",
+      "updated_at": "date-time",
+      "sale_or_service_date": "date"
+    },
+    "InvoiceAttachment": {
+      "uploaded_at": "date-time"
+    },
+    "InvoiceCanceledEvent": {
+      "created_at": "date-time"
+    },
+    "InvoiceCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "InvoiceDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "InvoicePaymentMadeEvent": {
+      "created_at": "date-time"
+    },
+    "InvoicePaymentReminder": {
+      "sent_at": "date-time"
+    },
+    "InvoicePaymentRequest": {
+      "due_date": "date"
+    },
+    "InvoicePublishedEvent": {
+      "created_at": "date-time"
+    },
+    "InvoiceRefundedEvent": {
+      "created_at": "date-time"
+    },
+    "InvoiceScheduledChargeFailedEvent": {
+      "created_at": "date-time"
+    },
+    "InvoiceUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "Job": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "JobCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "JobUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborScheduledShiftCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborScheduledShiftDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborScheduledShiftPublishedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborScheduledShiftUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborShiftCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborShiftDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborShiftUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborTimecardCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborTimecardDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "LaborTimecardUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "Location": {
+      "created_at": "date-time"
+    },
+    "LocationCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeDefinitionOwnedCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeDefinitionOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeDefinitionOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeDefinitionVisibleCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeDefinitionVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeDefinitionVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationCustomAttributeVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationSettingsUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LocationUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyAccount": {
+      "enrolled_at": "date-time",
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "LoyaltyAccountCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyAccountDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyAccountExpiringPointDeadline": {
+      "expires_at": "date-time"
+    },
+    "LoyaltyAccountMapping": {
+      "created_at": "date-time"
+    },
+    "LoyaltyAccountUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyEventCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyProgram": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "LoyaltyProgramCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyProgramRewardTier": {
+      "created_at": "date-time"
+    },
+    "LoyaltyProgramUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyPromotion": {
+      "created_at": "date-time",
+      "canceled_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "LoyaltyPromotionAvailableTimeData": {
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "LoyaltyPromotionCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyPromotionUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "LoyaltyReward": {
+      "created_at": "date-time",
+      "updated_at": "date-time",
+      "redeemed_at": "date-time"
+    },
+    "Merchant": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeDefinitionOwnedCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeDefinitionOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeDefinitionOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeDefinitionVisibleCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeDefinitionVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeDefinitionVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantCustomAttributeVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "MerchantSettingsUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "OauthAuthorizationRevokedEvent": {
+      "created_at": "date-time"
+    },
+    "OauthAuthorizationRevokedEventRevocationObject": {
+      "revoked_at": "date-time"
+    },
+    "ObtainTokenResponse": {
+      "expires_at": "date-time",
+      "refresh_token_expires_at": "date-time"
+    },
+    "OfflinePaymentDetails": {
+      "client_created_at": "date-time"
+    },
+    "Order": {
+      "created_at": "date-time",
+      "updated_at": "date-time",
+      "closed_at": "date-time"
+    },
+    "OrderCreated": {
+      "created_at": "date-time"
+    },
+    "OrderCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeDefinitionOwnedCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeDefinitionOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeDefinitionOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeDefinitionVisibleCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeDefinitionVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeDefinitionVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeOwnedDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeOwnedUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeVisibleDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderCustomAttributeVisibleUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderFulfillmentUpdated": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "OrderFulfillmentUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "OrderUpdated": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "OrderUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "PauseSubscriptionRequest": {
+      "pause_effective_date": "date"
+    },
+    "Payment": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "PaymentCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "PaymentLink": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "PaymentRefund": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "PaymentUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "Payout": {
+      "created_at": "date-time",
+      "updated_at": "date-time",
+      "arrival_date": "date"
+    },
+    "PayoutEntry": {
+      "effective_at": "date-time"
+    },
+    "PayoutFailedEvent": {
+      "created_at": "date-time"
+    },
+    "PayoutFee": {
+      "effective_at": "date-time"
+    },
+    "PayoutPaidEvent": {
+      "created_at": "date-time"
+    },
+    "PayoutSentEvent": {
+      "created_at": "date-time"
+    },
+    "ProcessingFee": {
+      "effective_at": "date-time"
+    },
+    "Refund": {
+      "created_at": "date-time"
+    },
+    "RefundCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "RefundUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "ResumeSubscriptionRequest": {
+      "resume_effective_date": "date"
+    },
+    "RetrieveTokenStatusResponse": {
+      "expires_at": "date-time"
+    },
+    "RiskEvaluation": {
+      "created_at": "date-time"
+    },
+    "ScheduledShift": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "ScheduledShiftDetails": {
+      "start_at": "date-time",
+      "end_at": "date-time"
+    },
+    "SearchCatalogObjectsRequest": {
+      "begin_time": "date-time"
+    },
+    "Shift": {
+      "start_at": "date-time",
+      "end_at": "date-time",
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "Site": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "Snippet": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "Subscription": {
+      "start_date": "date",
+      "canceled_date": "date",
+      "charged_through_date": "date",
+      "created_at": "date-time",
+      "completed_date": "date"
+    },
+    "SubscriptionAction": {
+      "effective_date": "date"
+    },
+    "SubscriptionCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "SubscriptionEvent": {
+      "effective_date": "date"
+    },
+    "SubscriptionTestResult": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "SubscriptionUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "TeamMember": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "TeamMemberCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "TeamMemberUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "TeamMemberWageSettingUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "Tender": {
+      "created_at": "date-time"
+    },
+    "TerminalAction": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "TerminalActionCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "TerminalActionUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "TerminalCheckout": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "TerminalCheckoutCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "TerminalCheckoutUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "TerminalRefund": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "TerminalRefundCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "TerminalRefundUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "TimeRange": {
+      "start_at": "date-time",
+      "end_at": "date-time"
+    },
+    "Timecard": {
+      "start_at": "date-time",
+      "end_at": "date-time",
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "Transaction": {
+      "created_at": "date-time"
+    },
+    "TransferOrder": {
+      "created_at": "date-time",
+      "updated_at": "date-time",
+      "expected_at": "date-time",
+      "completed_at": "date-time"
+    },
+    "TransferOrderCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "TransferOrderDeletedEvent": {
+      "created_at": "date-time"
+    },
+    "TransferOrderUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "UpdateItemModifierListsResponse": {
+      "updated_at": "date-time"
+    },
+    "UpdateItemTaxesResponse": {
+      "updated_at": "date-time"
+    },
+    "UpdateTransferOrderData": {
+      "expected_at": "date-time"
+    },
+    "Vendor": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "VendorCreatedEvent": {
+      "created_at": "date-time"
+    },
+    "VendorUpdatedEvent": {
+      "created_at": "date-time"
+    },
+    "WageSetting": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "WebhookSubscription": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    },
+    "WorkweekConfig": {
+      "created_at": "date-time",
+      "updated_at": "date-time"
+    }
+  }
+}

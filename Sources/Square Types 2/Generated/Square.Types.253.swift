@@ -1,0 +1,18 @@
+public import JSON
+public import JSON_Macros
+public import Square_Types_1
+
+extension Square {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BulkUpsertCustomerCustomAttributesResponseCustomerCustomAttributeUpsertResponse: Hashable, Sendable, JSON.Coded {
+        public var customerId: String?
+        public var customAttribute: Square.CustomAttribute?
+        public var errors: [Square.Error]?
+
+        public init(customerId: String? = nil, customAttribute: Square.CustomAttribute? = nil, errors: [Square.Error]? = nil) {
+            self.customerId = customerId
+            self.customAttribute = customAttribute
+            self.errors = errors
+        }
+    }
+}
