@@ -2,7 +2,6 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
 public import Square_Contracts_1
-public import Square_Types
 public import Square_Types_1
 public import Square_Types_2
 

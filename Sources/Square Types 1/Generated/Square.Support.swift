@@ -45,13 +45,11 @@ extension Square.Encoded.Fields {
     }
 
     public func serialize(_ output: borrowing Square.Encoded<Value>, into buffer: inout Form.Node) throws(Form.Error) {
-        var bytes: [UInt8] = []
         do throws(JSON.Error) {
-            JSON.Encode.encode(try output.value.json.value, into: &bytes)
+            buffer = .value(try output.value.json.serialize())
         } catch {
             throw .invalid(path: [], value: "\(Value.self)", expected: "a value that has JSON")
         }
-        buffer = .value(String(decoding: bytes, as: UTF8.self))
     }
 }
 
@@ -82,12 +80,11 @@ extension Square.Indirect {
 extension Square.Indirect.Codec {
     public typealias Input = JSON.Span.Stream
     public typealias Output = Square.Indirect<Value>
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Square.Indirect<Value> { .init(try Value.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing Square.Indirect<Value>, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Square.Indirect<Value>, into buffer: inout Buffer) throws(JSON.Error) {
         try Value.coder.serialize(output.value, into: &buffer)
     }
 }

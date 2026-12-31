@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_3339
 public import Square_Contracts_1
-public import Square_Types
 public import Square_Types_1
 public import Square_Types_2
 

@@ -1,5 +1,4 @@
 public import Square_Contracts_1
-public import Square_Types
 public import Square_Types_2
 
 extension Square.Path.CashDrawers {
