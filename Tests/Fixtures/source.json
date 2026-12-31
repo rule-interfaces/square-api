@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/square/connect-api-specification/master/api.json",
+    "file": "Tests/Fixtures/openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/square/connect-api-specification/master/LICENSE.txt",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

@@ -1,8 +1,11 @@
 # The description
 
-`openapi.json` is `api.json` of https://github.com/square/connect-api-specification at commit 1bf7ef5bb41fd5700809c690f1847e31b4d92437 (14 December 2026), read on 28 December 2026. It is pinned unchanged.
+`openapi.json` is `api.json` of https://github.com/square/connect-api-specification on `master`, copied
+unchanged. The weekly update (`.github/workflows/update.yml`) copies
+it again, from the address in `source.json`, so the history of the file says when its copy was made.
 
-Copyright © Square, Inc., Apache License 2.0: `LICENSE` beside it is the vendor's, unchanged.
+Copyright © Square, Inc., Apache License 2.0: `LICENSE` beside it is the vendor's `LICENSE.txt`, unchanged; the
+update stops when that text changes.
 
 The generated code follows the file with the corrections of `profile.json`, each with its source:
 
