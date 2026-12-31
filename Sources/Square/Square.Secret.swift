@@ -1,7 +1,7 @@
 public import Square_Types_1
 
 extension Square {
-    @frozen public struct Secret: Hashable, Sendable {
+    @frozen public struct Secret: Hashable {
         public let text: Swift::String
 
         public init(_ text: Swift::String) {

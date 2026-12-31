@@ -2,7 +2,7 @@ public import IETF_RFC_9110
 public import Square_Types_1
 
 extension Square {
-    @frozen public struct Version: Hashable, Sendable {
+    @frozen public struct Version: Hashable {
         public let text: Swift::String
 
         public init(_ text: Swift::String) {
