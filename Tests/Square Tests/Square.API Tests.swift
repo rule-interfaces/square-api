@@ -34,4 +34,36 @@ extension `Square.API Tests` {
             _ = try await Square.Path(api).payment("R2B3").get()
         }
     }
+
+    @Test
+    func `a transport that fails gives unreachable`() async {
+        struct Offline: Swift.Error {}
+        let api = Square.API(sending: { _ async throws(Offline) -> HTTP.Router.Response in throw Offline() })
+
+        await #expect(throws: Square.Failure.unreachable) {
+            _ = try await Square.Path(api).payment("R2B3").get()
+        }
+    }
+
+    @Test
+    func `a reply that cannot be read gives unreadable`() async {
+        let api = Self.api(.ok, "Bad Gateway")
+
+        await #expect(throws: Square.Failure.unreadable) {
+            _ = try await Square.Path(api).payment("R2B3").get()
+        }
+    }
+
+    @Test(arguments: [
+        ([Square.Error(category: .invalidRequestError, code: .notFound, detail: "no payment", field: "payment_id")], true),
+        ([], false),
+    ])
+    func `a refusal written by a server is read back`(errors: [Square.Error], hasContent: Swift.Bool) throws {
+        let failure = Square.Failure.refused(.notFound, errors: errors)
+        var response = HTTP.Router.Response(status: .ok)
+        try Square.Failure.refusal.serialize(failure, into: &response)
+
+        #expect((response.content != nil) == hasContent)
+        #expect(try Square.Failure.refusal.parse(&response) == failure)
+    }
 }
