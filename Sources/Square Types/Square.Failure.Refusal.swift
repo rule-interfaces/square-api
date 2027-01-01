@@ -40,13 +40,13 @@ extension Square.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Square.Failure.Explanation.coder.serialize(Square.Failure.Explanation(errors: errors), into: &text)
+            text = try Square.Failure.Explanation.coder.serialize(Square.Failure.Explanation(errors: errors))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 

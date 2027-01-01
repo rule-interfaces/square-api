@@ -9,10 +9,8 @@ extension `Square.Example Tests` {
     static func roundTrips<Value: JSON.Coded & Equatable>(_ type: Value.Type, _ text: Swift::String) throws -> Bool {
         let sent = text.utf8.map { Byte($0) }
         let value = try Value.coder.parse(sent.span)
-        var written: [UInt8] = []
-        try Value.coder.serialize(value, into: &written)
-        let again = written.map(Byte.init(bitPattern:))
-        return try Value.coder.parse(again.span) == value
+        let written: [Byte] = try Value.coder.serialize(value)
+        return try Value.coder.parse(written.span) == value
     }
 }
 
