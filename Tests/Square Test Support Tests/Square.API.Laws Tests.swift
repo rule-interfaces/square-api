@@ -11,7 +11,7 @@ extension `Square.API.Laws Tests` {
         let call: Square.API.Call = .payments(.get(.init(paymentId: "R2B3")))
         let api = Square.API(sending: { request in
             guard request.target.reference == "/v2/payments/R2B3" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: [UInt8]("{}".utf8).map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "{}"))
         })
 
         #expect(try Square.API.router.request(for: call).target.reference == "/v2/payments/R2B3")

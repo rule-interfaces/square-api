@@ -9,7 +9,7 @@ import Testing
 
 extension `Square.API Tests` {
     private static func api(_ status: IETF.RFC.`9110`.Status, _ reply: Swift::String) -> Square.API {
-        Square.API(sending: { _ in HTTP.Router.Response(status: status, headers: [], content: reply.utf8.map(Byte.init(bitPattern:))) })
+        Square.API(sending: { _ in HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: reply)) })
     }
 
     @Test

@@ -20,7 +20,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"customer":{"id":"C1","given_name":"Ada"}}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"customer":{"id":"C1","given_name":"Ada"}}"#))
             }
             let client = try Square.client(token: "token", over: network)
             let reply = try await Square.Path(Square.API(over: client)).customers.create(givenName: "Ada")
@@ -32,7 +32,7 @@
             #expect(request.headers[.authorization].map(\.text) == ["Bearer token"])
             #expect(request.headers[Square.Version.field].map(\.text) == ["2026-12-16"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"given_name":"Ada"}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"given_name":"Ada"}"#)
         }
 
         @Test
@@ -41,7 +41,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"success":true}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"success":true}"#))
             }
             let client = try Square.client(secret: "secret", at: .init(unchecked: Square.sandbox()), over: network)
             _ = try await Square.Path(Square.API(over: client)).oauth2.revoke.create(clientId: "app", accessToken: "token")
